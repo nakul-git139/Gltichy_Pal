@@ -1,0 +1,1121 @@
+{
+  "users": [],
+  "projects": [
+    {
+      "_id": "6a23ce820f768c0fa8912d21",
+      "createdAt": "2026-06-06T07:38:42.401Z",
+      "title": "Internet Traffic Digital Twin & Predictor",
+      "domains": [
+        "Artificial Intelligence",
+        "Machine Learning"
+      ],
+      "techStack": [
+        "React",
+        "Express",
+        "MongoDB",
+        "Three.js"
+      ],
+      "teamSize": 2,
+      "duration": "48 hours",
+      "skillLevel": "Intermediate",
+      "feasibility": {
+        "difficulty": "Medium",
+        "riskLevel": "Critical / High Risk",
+        "completionProbability": 16,
+        "complexityScore": 58,
+        "recommendedCuts": [],
+        "risks": [
+          {
+            "category": "Technical Risk",
+            "description": "API key exposure, dev environment sync across devices, or network connectivity constraints during demo.",
+            "mitigation": "Store sensitive keys in server `.env` files. Write mock fallback files to run the app entirely local/offline.",
+            "severity": "Low"
+          }
+        ]
+      },
+      "uniqueness": {
+        "score": 70,
+        "analysis": "Moderately Unique. While similar projects exist in our dataset, the chosen tech stack and specific fusion offer a fresh angle. Consider highlighting your specific innovation point.",
+        "similarProjects": [
+          {
+            "title": "Internet Traffic Digital Twin visualization",
+            "similarity": 30
+          },
+          {
+            "title": "Edge-based Traffic Congestion Predictor",
+            "similarity": 21
+          },
+          {
+            "title": "Virtual Reality Surgeon Training Simulator",
+            "similarity": 17
+          }
+        ]
+      },
+      "blueprint": {
+        "problemStatement": "Enterprise networks suffer from traffic congestion due to static routing configurations that do not adapt dynamically to usage shifts.",
+        "solutionOverview": "This platform simulates a network's topology as a digital twin in a 3D interface. An AI agent analyzes historical traffic trends to predict queue buildup at routers, notifying administrators before failures happen.",
+        "coreFeatures": [],
+        "futureFeatures": [
+          "Real-time collaborative editing",
+          "One-click deployment script generation"
+        ],
+        "innovationPoints": [
+          "Predictive congestion heuristics using neural networks",
+          "3D network queue simulation visualizer",
+          "Automated smart routing configurations"
+        ],
+        "folderStructure": "traffic-twin/\n├── server/\n│   ├── controllers/ (trafficController.js)\n│   └── server.js\n├── ai-service/\n│   ├── predictor.py\n│   └── requirements.txt\n├── client/\n│   └── src/ (components/Visualizer.jsx, App.jsx)\n└── package.json",
+        "roadmap": [
+          {
+            "phase": "Phase 1: Traffic Simulator",
+            "duration": "16 hours",
+            "tasks": [
+              "Set up express server with socket endpoints",
+              "Write random packet traffic generator"
+            ]
+          },
+          {
+            "phase": "Phase 2: AI Integration",
+            "duration": "16 hours",
+            "tasks": [
+              "Build Python neural network model",
+              "Integrate Flask/FastAPI REST wrapper"
+            ]
+          },
+          {
+            "phase": "Phase 3: UI Dashboard",
+            "duration": "16 hours",
+            "tasks": [
+              "Develop Three.js layout with glowing traffic flows",
+              "Polish analytics and recommendations card"
+            ]
+          }
+        ]
+      },
+      "schemaDesign": [
+        {
+          "collectionName": "Routers",
+          "fields": [
+            {
+              "name": "name",
+              "type": "String",
+              "required": true,
+              "notes": "Router hostname"
+            },
+            {
+              "name": "currentLoad",
+              "type": "Number",
+              "required": true,
+              "notes": "Bandwidth usage (Mbps)"
+            },
+            {
+              "name": "capacity",
+              "type": "Number",
+              "required": true,
+              "notes": "Maximum capacity (Mbps)"
+            }
+          ],
+          "relationships": []
+        },
+        {
+          "collectionName": "TrafficMetrics",
+          "fields": [
+            {
+              "name": "routerId",
+              "type": "ObjectId",
+              "required": true,
+              "notes": "Linked router"
+            },
+            {
+              "name": "lossRate",
+              "type": "Number",
+              "required": true,
+              "notes": "Packet loss percentage"
+            },
+            {
+              "name": "timestamp",
+              "type": "Date",
+              "required": true,
+              "notes": "Collection time"
+            }
+          ],
+          "relationships": [
+            {
+              "field": "routerId",
+              "refCollection": "Routers",
+              "type": "One-to-Many"
+            }
+          ]
+        }
+      ],
+      "apiRoutes": [
+        {
+          "method": "GET",
+          "path": "/api/traffic/forecast",
+          "description": "Get predicted network load for the next 60 minutes",
+          "requestBody": "",
+          "responsePayload": "{\n  \"predictions\": [{ \"routerId\": \"r1\", \"predictedLoad\": 850, \"status\": \"high-risk\" }]\n}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/routing/optimize",
+          "description": "Apply AI routing adjustments to ease bandwidth",
+          "requestBody": "{\n  \"congestedRouterId\": \"r1\"\n}",
+          "responsePayload": "{\n  \"status\": \"re-routed\",\n  \"newPath\": [\"r1\", \"r4\", \"r3\"]\n}"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "Initialize Project Repo & Theme Setup",
+          "assignee": "Alice",
+          "estimatedHours": 2,
+          "priority": "High",
+          "status": "To Do",
+          "dependencies": []
+        },
+        {
+          "id": "t2",
+          "title": "Develop Express API Server & DB Config",
+          "assignee": "Bob",
+          "estimatedHours": 4,
+          "priority": "High",
+          "status": "To Do",
+          "dependencies": [
+            "t1"
+          ]
+        },
+        {
+          "id": "t3",
+          "title": "Implement Database Schema Collections & Seeds",
+          "assignee": "Alice",
+          "estimatedHours": 3,
+          "priority": "Medium",
+          "status": "To Do",
+          "dependencies": [
+            "t2"
+          ]
+        },
+        {
+          "id": "t4",
+          "title": "Build Three.js Interactive Architecture Graph",
+          "assignee": "Alice",
+          "estimatedHours": 8,
+          "priority": "High",
+          "status": "To Do",
+          "dependencies": [
+            "t1"
+          ]
+        },
+        {
+          "id": "t5",
+          "title": "Connect Frontend Components with Express APIs",
+          "assignee": "Alice",
+          "estimatedHours": 5,
+          "priority": "High",
+          "status": "To Do",
+          "dependencies": [
+            "t2",
+            "t3"
+          ]
+        },
+        {
+          "id": "t6",
+          "title": "Integrate Presentation Pitch deck & Demo Script",
+          "assignee": "Bob",
+          "estimatedHours": 3,
+          "priority": "Low",
+          "status": "To Do",
+          "dependencies": [
+            "t5"
+          ]
+        }
+      ],
+      "pitch": {
+        "problem": "Enterprise networks suffer from traffic congestion due to static routing configurations that do not ...",
+        "solution": "This platform simulates a network's topology as a digital twin in a 3D interface. An AI agent analyz...",
+        "innovation": "Predictive congestion heuristics using neural networks",
+        "technicalArchitecture": "Express web server routing requests to MongoDB, visualized through a Three.js canvas.",
+        "impact": "Reduces implementation overhead, enables developers to pivot, and supports educational code structures.",
+        "futureScope": "Incorporate live agent execution, enabling code to be compiled and pushed directly to production clouds.",
+        "elevatorPitch": "Good afternoon judges. We present Internet Traffic Digital Twin & Predictor. Built to solve the disconnect between modern Artificial Intelligence and Machine Learning frameworks, this app enables users to seamlessly plan, structure, and inspect architectures in 3D in just minutes. It's time to build better, faster.",
+        "demoScript": [
+          {
+            "step": "Step 1",
+            "action": "Load home dashboard",
+            "narration": "First we land on the futuristic dark layout..."
+          },
+          {
+            "step": "Step 2",
+            "action": "Open Three.js architecture workspace",
+            "narration": "Here we can inspect the virtual system nodes in 3D..."
+          },
+          {
+            "step": "Step 3",
+            "action": "Submit schema tests",
+            "narration": "Watch the queries flow in real-time..."
+          }
+        ],
+        "qa": [
+          {
+            "question": "How does the complexity prediction ensure accuracy?",
+            "answer": "We leverage statistical ratios between team availability hours and hard technology coefficients, tuned through previous hackathon completions."
+          }
+        ]
+      },
+      "userId": null
+    }
+  ],
+  "seeds": [
+    {
+      "_id": "seed_1",
+      "title": "Real-time Network Intrusion Detection System",
+      "domains": [
+        "Cybersecurity",
+        "Computer Networks",
+        "Artificial Intelligence"
+      ],
+      "techStack": [
+        "Python",
+        "TensorFlow",
+        "Scapy",
+        "React"
+      ],
+      "complexityScore": 85,
+      "createdAt": "2026-06-06T07:16:45.578Z"
+    },
+    {
+      "_id": "seed_2",
+      "title": "Decentralized File Storage Network",
+      "domains": [
+        "Blockchain",
+        "Cloud Computing",
+        "Databases"
+      ],
+      "techStack": [
+        "IPFS",
+        "Solidity",
+        "Node.js",
+        "React"
+      ],
+      "complexityScore": 90,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_3",
+      "title": "Internet Traffic Digital Twin visualization",
+      "domains": [
+        "Computer Networks",
+        "Computer Graphics",
+        "IoT"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebSockets",
+        "Node.js",
+        "D3.js"
+      ],
+      "complexityScore": 78,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_4",
+      "title": "Interactive Attack Propagation Simulator",
+      "domains": [
+        "Cybersecurity",
+        "Computer Graphics",
+        "Operating Systems"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebSockets",
+        "Express",
+        "D3.js"
+      ],
+      "complexityScore": 80,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_5",
+      "title": "AR-based Indoor Wayfinding System",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebXR",
+        "React",
+        "Node.js"
+      ],
+      "complexityScore": 88,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_6",
+      "title": "Edge-based Traffic Congestion Predictor",
+      "domains": [
+        "Artificial Intelligence",
+        "IoT",
+        "Computer Networks"
+      ],
+      "techStack": [
+        "TensorFlow Lite",
+        "Raspberry Pi",
+        "MQTT",
+        "Python"
+      ],
+      "complexityScore": 75,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_7",
+      "title": "Distributed Database Log Replication Engine",
+      "domains": [
+        "Databases",
+        "Operating Systems",
+        "Computer Networks"
+      ],
+      "techStack": [
+        "Go",
+        "Raft Consensus",
+        "gRPC",
+        "Docker"
+      ],
+      "complexityScore": 92,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_8",
+      "title": "Smart Mesh Home Security System",
+      "domains": [
+        "IoT",
+        "Cybersecurity",
+        "Computer Networks"
+      ],
+      "techStack": [
+        "Arduino",
+        "Raspberry Pi",
+        "Zigbee",
+        "Python"
+      ],
+      "complexityScore": 70,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_9",
+      "title": "Cloud-native Serverless Code Executor",
+      "domains": [
+        "Cloud Computing",
+        "Operating Systems",
+        "Web Development"
+      ],
+      "techStack": [
+        "Docker",
+        "Kubernetes",
+        "Node.js",
+        "React"
+      ],
+      "complexityScore": 88,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_10",
+      "title": "VR collaborative Whiteboard platform",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "Web Development"
+      ],
+      "techStack": [
+        "WebXR",
+        "Three.js",
+        "Socket.io",
+        "React"
+      ],
+      "complexityScore": 82,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_11",
+      "title": "Smart Contract Vulnerability Scanner",
+      "domains": [
+        "Blockchain",
+        "Cybersecurity",
+        "Artificial Intelligence"
+      ],
+      "techStack": [
+        "Python",
+        "Solidity",
+        "AST Parser",
+        "React"
+      ],
+      "complexityScore": 85,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_12",
+      "title": "High-Throughput Message Queue broker",
+      "domains": [
+        "Computer Networks",
+        "Operating Systems",
+        "Databases"
+      ],
+      "techStack": [
+        "Go",
+        "TCP Sockets",
+        "LevelDB",
+        "Protobuf"
+      ],
+      "complexityScore": 86,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_13",
+      "title": "Distributed Web Crawler & Indexer",
+      "domains": [
+        "Web Development",
+        "Databases",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Node.js",
+        "Redis",
+        "MongoDB",
+        "RabbitMQ"
+      ],
+      "complexityScore": 78,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_14",
+      "title": "Real-time Peer-to-Peer Video Chat Platform",
+      "domains": [
+        "Computer Networks",
+        "Web Development",
+        "Cybersecurity"
+      ],
+      "techStack": [
+        "WebRTC",
+        "Socket.io",
+        "Express",
+        "React"
+      ],
+      "complexityScore": 72,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_15",
+      "title": "AI-Powered Threat Hunting Dashboard",
+      "domains": [
+        "Artificial Intelligence",
+        "Cybersecurity",
+        "Databases"
+      ],
+      "techStack": [
+        "Python",
+        "Elasticsearch",
+        "React",
+        "FastAPI"
+      ],
+      "complexityScore": 84,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_16",
+      "title": "IoT Smart Agriculture Monitoring Grid",
+      "domains": [
+        "IoT",
+        "Cloud Computing",
+        "Databases"
+      ],
+      "techStack": [
+        "Raspberry Pi",
+        "MQTT",
+        "InfluxDB",
+        "React"
+      ],
+      "complexityScore": 68,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_17",
+      "title": "Multitenant Kubernetes Deployment Visualizer",
+      "domains": [
+        "Cloud Computing",
+        "Computer Graphics",
+        "Web Development"
+      ],
+      "techStack": [
+        "React",
+        "Three.js",
+        "Kubernetes API",
+        "Express"
+      ],
+      "complexityScore": 80,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_18",
+      "title": "Decentralized Voting System with Zero-Knowledge",
+      "domains": [
+        "Blockchain",
+        "Cybersecurity",
+        "Web Development"
+      ],
+      "techStack": [
+        "Solidity",
+        "Circom",
+        "React",
+        "Ethers.js"
+      ],
+      "complexityScore": 95,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_19",
+      "title": "Autonomous Database Index Tuning Advisor",
+      "domains": [
+        "Artificial Intelligence",
+        "Databases",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Python",
+        "PostgreSQL",
+        "Reinforcement Learning",
+        "FastAPI"
+      ],
+      "complexityScore": 87,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_20",
+      "title": "Zero-Trust API Gateway with Rate Limiting",
+      "domains": [
+        "Cybersecurity",
+        "Computer Networks",
+        "Web Development"
+      ],
+      "techStack": [
+        "Node.js",
+        "Redis",
+        "Express",
+        "Docker"
+      ],
+      "complexityScore": 78,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_21",
+      "title": "Virtual Reality Architecture walkthrough",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebXR",
+        "Firebase",
+        "React"
+      ],
+      "complexityScore": 83,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_22",
+      "title": "Wireless Network Coverage Mapper",
+      "domains": [
+        "Computer Networks",
+        "IoT",
+        "Computer Graphics"
+      ],
+      "techStack": [
+        "Three.js",
+        "Leaflet",
+        "React",
+        "Express"
+      ],
+      "complexityScore": 74,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_23",
+      "title": "Federated Learning over Mobile Devices",
+      "domains": [
+        "Artificial Intelligence",
+        "Computer Networks",
+        "IoT"
+      ],
+      "techStack": [
+        "Python",
+        "TensorFlow Federated",
+        "Android JS",
+        "Node.js"
+      ],
+      "complexityScore": 93,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_24",
+      "title": "Encrypted Distributed Password Manager",
+      "domains": [
+        "Cybersecurity",
+        "Databases",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "CryptoJS"
+      ],
+      "complexityScore": 70,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_25",
+      "title": "Real-time Raytracing Web Renderer",
+      "domains": [
+        "Computer Graphics",
+        "Web Development",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "WebGL",
+        "Three.js",
+        "WebWorkers",
+        "React"
+      ],
+      "complexityScore": 86,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_26",
+      "title": "Decentralized Energy Grid Exchange",
+      "domains": [
+        "Blockchain",
+        "IoT",
+        "Databases"
+      ],
+      "techStack": [
+        "Solidity",
+        "Raspberry Pi",
+        "Ethereum",
+        "React"
+      ],
+      "complexityScore": 89,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_27",
+      "title": "Self-Healing Distributed Cache Cluster",
+      "domains": [
+        "Cloud Computing",
+        "Computer Networks",
+        "Databases"
+      ],
+      "techStack": [
+        "Go",
+        "Raft",
+        "Redis",
+        "Docker"
+      ],
+      "complexityScore": 91,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_28",
+      "title": "Virtual Reality Surgeon Training Simulator",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "Artificial Intelligence"
+      ],
+      "techStack": [
+        "Three.js",
+        "A-Frame",
+        "Python AI",
+        "React"
+      ],
+      "complexityScore": 94,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_29",
+      "title": "Network Anomaly Packet sniffer",
+      "domains": [
+        "Computer Networks",
+        "Cybersecurity",
+        "Operating Systems"
+      ],
+      "techStack": [
+        "C++",
+        "Libpcap",
+        "Node.js",
+        "React"
+      ],
+      "complexityScore": 81,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_30",
+      "title": "Collaborative Git Branch visualizer",
+      "domains": [
+        "Web Development",
+        "Computer Graphics",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Three.js",
+        "Isomorphic-git",
+        "Node.js",
+        "React"
+      ],
+      "complexityScore": 77,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_31",
+      "title": "AI Resume parser & Matcher",
+      "domains": [
+        "Artificial Intelligence",
+        "Web Development",
+        "Databases"
+      ],
+      "techStack": [
+        "Python",
+        "NLP",
+        "MongoDB",
+        "React"
+      ],
+      "complexityScore": 65,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_32",
+      "title": "Smart City Noise pollution sensor array",
+      "domains": [
+        "IoT",
+        "Computer Networks",
+        "Databases"
+      ],
+      "techStack": [
+        "NodeMCU",
+        "MQTT",
+        "MongoDB",
+        "React"
+      ],
+      "complexityScore": 68,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_33",
+      "title": "Multi-Signature Blockchain Wallet Manager",
+      "domains": [
+        "Blockchain",
+        "Cybersecurity",
+        "Web Development"
+      ],
+      "techStack": [
+        "React",
+        "Ethers.js",
+        "Solidity",
+        "Node.js"
+      ],
+      "complexityScore": 83,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_34",
+      "title": "Containerized Microservice Sandbox Planner",
+      "domains": [
+        "Cloud Computing",
+        "Operating Systems",
+        "Web Development"
+      ],
+      "techStack": [
+        "Docker",
+        "Express",
+        "React",
+        "D3.js"
+      ],
+      "complexityScore": 80,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_35",
+      "title": "Machine Learning Model Deployment Pipeline",
+      "domains": [
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "Web Development"
+      ],
+      "techStack": [
+        "FastAPI",
+        "Docker",
+        "AWS",
+        "React"
+      ],
+      "complexityScore": 82,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_36",
+      "title": "VR Interactive Museum Tour",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "Databases"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebXR",
+        "Express",
+        "MongoDB"
+      ],
+      "complexityScore": 79,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_37",
+      "title": "Encrypted P2P Voice Call application",
+      "domains": [
+        "Computer Networks",
+        "Cybersecurity",
+        "Operating Systems"
+      ],
+      "techStack": [
+        "WebRTC",
+        "Node.js",
+        "React Native",
+        "CryptoJS"
+      ],
+      "complexityScore": 76,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_38",
+      "title": "Dynamic DNS Server update daemon",
+      "domains": [
+        "Computer Networks",
+        "Operating Systems",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Node.js",
+        "BIND9",
+        "Docker",
+        "React"
+      ],
+      "complexityScore": 74,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_39",
+      "title": "Predictive IoT Elevator Scheduler",
+      "domains": [
+        "Artificial Intelligence",
+        "IoT",
+        "Operating Systems"
+      ],
+      "techStack": [
+        "Python",
+        "Raspberry Pi",
+        "WebSockets",
+        "React"
+      ],
+      "complexityScore": 77,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_40",
+      "title": "Augmented Reality Chemistry lab helper",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "IoT"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebXR",
+        "Arduino",
+        "React"
+      ],
+      "complexityScore": 84,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_41",
+      "title": "Smart Contract Automated Auditor",
+      "domains": [
+        "Blockchain",
+        "Artificial Intelligence",
+        "Cybersecurity"
+      ],
+      "techStack": [
+        "Python",
+        "Solidity Parser",
+        "React",
+        "Node.js"
+      ],
+      "complexityScore": 88,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_42",
+      "title": "Database Performance Bottleneck Analyser",
+      "domains": [
+        "Databases",
+        "Cloud Computing",
+        "Artificial Intelligence"
+      ],
+      "techStack": [
+        "Python",
+        "PostgreSQL",
+        "React",
+        "Express"
+      ],
+      "complexityScore": 82,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_43",
+      "title": "Distributed File Synchronisation Tool",
+      "domains": [
+        "Operating Systems",
+        "Computer Networks",
+        "Databases"
+      ],
+      "techStack": [
+        "Go",
+        "gRPC",
+        "Sqlite",
+        "React"
+      ],
+      "complexityScore": 85,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_44",
+      "title": "Zero-Knowledge Proof Identity verification",
+      "domains": [
+        "Blockchain",
+        "Cybersecurity",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "Solidity",
+        "Circom",
+        "Node.js",
+        "React"
+      ],
+      "complexityScore": 92,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_45",
+      "title": "Cloud Sandbox Cost Optimiser",
+      "domains": [
+        "Cloud Computing",
+        "Artificial Intelligence",
+        "Databases"
+      ],
+      "techStack": [
+        "AWS SDK",
+        "Python",
+        "React",
+        "Express"
+      ],
+      "complexityScore": 79,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_46",
+      "title": "VR Space exploration game simulator",
+      "domains": [
+        "AR/VR",
+        "Computer Graphics",
+        "Computer Networks"
+      ],
+      "techStack": [
+        "Three.js",
+        "WebSockets",
+        "Node.js",
+        "React"
+      ],
+      "complexityScore": 85,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_47",
+      "title": "IoT Industrial Asset tracker",
+      "domains": [
+        "IoT",
+        "Cloud Computing",
+        "Cybersecurity"
+      ],
+      "techStack": [
+        "Raspberry Pi",
+        "LoRaWAN",
+        "AWS IoT",
+        "React"
+      ],
+      "complexityScore": 80,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_48",
+      "title": "Distributed System Topology mapper",
+      "domains": [
+        "Computer Networks",
+        "Computer Graphics",
+        "Cloud Computing"
+      ],
+      "techStack": [
+        "React",
+        "Three.js",
+        "Express",
+        "D3.js"
+      ],
+      "complexityScore": 78,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_49",
+      "title": "AI-Powered Malware Sandbox Analyzer",
+      "domains": [
+        "Cybersecurity",
+        "Operating Systems",
+        "Artificial Intelligence"
+      ],
+      "techStack": [
+        "Cuckoo Sandbox",
+        "Python ML",
+        "React",
+        "Node.js"
+      ],
+      "complexityScore": 90,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    },
+    {
+      "_id": "seed_50",
+      "title": "Real-time Collaborative IDE Workspace",
+      "domains": [
+        "Web Development",
+        "Operating Systems",
+        "Computer Networks"
+      ],
+      "techStack": [
+        "Node.js",
+        "Socket.io",
+        "Yjs CRDTs",
+        "React"
+      ],
+      "complexityScore": 84,
+      "createdAt": "2026-06-06T07:16:45.579Z"
+    }
+  ]
+}
